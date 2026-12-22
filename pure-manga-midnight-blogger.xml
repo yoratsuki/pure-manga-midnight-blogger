@@ -1,0 +1,2933 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  =====================================================================
+  PURE MANGA MIDNIGHT - Blogger Creator Hub Template (Open Source)
+  Original Design by YORATSUKI (https://www.yoratsuki.my.id/)
+  License: MIT License (bebas pakai dan modifikasi, cantumkan kredit)
+
+  PANDUAN CEPAT EDIT (gunakan Ctrl+F di Edit HTML Blogger):
+  1. NAMABRAND / NAMA KAMU / @usernamekamu -> ganti dengan brand kamu
+  2. emailbisnis@example.com               -> ganti dengan email bisnis kamu
+  3. https://example.com/...               -> ganti dengan URL gambar/avatar/QRIS kamu
+  4. PLAYLIST_ID_1..4                      -> ganti dengan ID playlist YouTube kamu
+  5. /p/...                                -> sesuaikan dengan URL Halaman Statis Blogger kamu
+  =====================================================================
+-->
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' lang='id' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <link href='https://example.com/favicon.png' rel='icon' type='image/png'/>
+  <link href='https://example.com/favicon.png' rel='apple-touch-icon'/>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <meta content='#0B132B' name='theme-color'/>
+  <title><b:if cond='data:view.isHomepage'>NAMABRAND | Animanga Storyteller &amp; Content Creator<b:else/><data:view.title.escaped/> | NAMABRAND</b:if></title>
+  <b:include data='blog' name='all-head-content'/>
+  <meta content='Hub resmi NAMABRAND, animanga storyteller. Kumpulan konten anime dan manga, rate card kerja sama, serta alat gratis seperti Anime Strip Studio.' name='description'/>
+  <meta content='NAMABRAND | Animanga Storyteller &amp; Content Creator' property='og:title'/>
+  <meta content='Review pengalaman membaca yang disampaikan melalui cerita. Temukan konten, rate card, dan alat animanga gratis di sini.' property='og:description'/>
+  <meta content='https://example.com/og-preview.jpg' property='og:image'/>
+
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Shippori+Mincho:wght@600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+:root {
+      --moon-bg: #0B132B;
+      --moon-deep: #070D1F;
+      --moon-panel: rgba(11, 19, 43, 0.88);
+      --moon-panel-solid: #0E1836;
+      --moon-hover: rgba(20, 34, 74, 0.92);
+      --ink-border: rgba(241, 245, 249, 0.72);
+      --ink-hairline: rgba(241, 245, 249, 0.16);
+      --ink-soft: rgba(241, 245, 249, 0.34);
+      --paper-ink: #F8FAFC;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --gold: #F6D365;
+      --gold-soft: rgba(246, 211, 101, 0.12);
+      --sky: #93C5FD;
+      --discord-bg: rgba(88, 101, 242, 0.24);
+      --discord-border: rgba(165, 180, 252, 0.55);
+      --gutter: 12px;
+      --font-serif: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--moon-bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--moon-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Manga Collage Background Layer with #0B132B Midnight Veil */
+    .manga-bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.20;
+      filter: grayscale(100%) contrast(1.08);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .manga-bg-veil {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(147, 197, 253, 0.12), transparent 45%),
+        radial-gradient(ellipse at 50% 45%, rgba(11, 19, 43, 0.38), rgba(7, 13, 31, 0.72) 85%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Subtle Japanese Tankobon Margin */
+    .tankobon-margin {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.42em;
+      color: rgba(241, 245, 249, 0.18);
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+    }
+
+    @media (max-width: 1180px) {
+      .tankobon-margin {
+        display: none;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .tone-corner {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tone-corner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(241, 245, 249, 0.1) 1px, transparent 1px);
+      background-size: 9px 9px;
+      mask-image: radial-gradient(circle at 100% 0%, rgba(0, 0, 0, 0.65), transparent 54%);
+      -webkit-mask-image: radial-gradient(circle at 100% 0%, rgba(0, 0, 0, 0.65), transparent 54%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .koma {
+      background: var(--moon-panel);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid var(--ink-border);
+      position: relative;
+    }
+
+    .koma-quiet {
+      background: rgba(11, 19, 43, 0.84);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid var(--ink-soft);
+      position: relative;
+    }
+
+    /* Sticky Masthead */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(11, 19, 43, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ink-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--ink-soft);
+      background: var(--moon-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: screen;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.14em;
+      color: #FFFFFF;
+    }
+
+    .brand-kanji {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      margin-left: 5px;
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.is-active {
+      color: #FFFFFF;
+    }
+
+    .nav-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .btn-support-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gold);
+      color: var(--moon-deep);
+      border: 1px solid var(--gold);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      padding: 8px 16px;
+      border-radius: 2px;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-support-top:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Main Content */
+    .main-wrap {
+      padding: 28px 0 64px;
+    }
+
+    .view-pane {
+      display: none;
+      animation: pageTurn 0.26s ease;
+    }
+
+    .view-pane.is-active {
+      display: block;
+    }
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .manga-spread {
+      display: grid;
+      gap: var(--gutter);
+    }
+
+    .spread-opening {
+      grid-template-columns: 1.32fr 0.88fr;
+      align-items: stretch;
+    }
+
+    .cover-koma {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .identity-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .identity-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar-koma {
+      width: 90px;
+      height: 90px;
+      border: 1.5px solid var(--ink-border);
+      background: var(--moon-deep);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .avatar-koma img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .role-text {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sky);
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .yora-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.45rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+    }
+
+    .yora-handle {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .moon-ornament {
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    /* Organic Curved Manga Speech Bubble */
+    .fukidashi-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .fukidashi {
+      width: 100%;
+      background: rgba(248, 250, 252, 0.96);
+      color: #0B132B;
+      border: 1.5px solid #F8FAFC;
+      border-radius: 26px 26px 26px 6px;
+      padding: 15px 20px;
+      text-align: left;
+      position: relative;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .fukidashi::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 34px;
+      width: 18px;
+      height: 12px;
+      background: rgba(248, 250, 252, 0.96);
+      clip-path: polygon(10% 100%, 42% 0%, 100% 100%);
+    }
+
+    .fukidashi:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .fukidashi-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0B132B;
+    }
+
+    .fukidashi-meta {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Priority Actions */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-gold-full {
+      grid-column: span 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--gold);
+      color: var(--moon-deep);
+      border: 1px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-gold-full:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-discord-ink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--discord-bg);
+      color: #E0E7FF;
+      border: 1px solid var(--discord-border);
+      padding: 10px 14px;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-discord-ink:hover {
+      background: rgba(88, 101, 242, 0.38);
+      border-color: #C7D2FE;
+    }
+
+    .btn-ink-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--ink-soft);
+      padding: 10px 14px;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-ink-outline:hover {
+      background: rgba(241, 245, 249, 0.08);
+      border-color: var(--ink-border);
+    }
+
+    /* Right Panel: Daftar Sosmed */
+    .toc-koma {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .toc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ink-hairline);
+      margin-bottom: 12px;
+    }
+
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .toc-jp {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--ink-hairline);
+      transition: background 0.16s ease, padding-left 0.16s ease;
+    }
+
+    .toc-list li:last-child .toc-link {
+      border-bottom: none;
+    }
+
+    .toc-link:hover {
+      background: rgba(241, 245, 249, 0.05);
+      padding-left: 14px;
+    }
+
+    .toc-link.is-main {
+      background: var(--gold-soft);
+      border: 1px solid rgba(246, 211, 101, 0.38);
+      margin-bottom: 6px;
+      padding: 12px 10px;
+    }
+
+    .toc-link.is-main:hover {
+      background: rgba(246, 211, 101, 0.2);
+      padding-left: 14px;
+    }
+
+    .toc-ico {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toc-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #FFFFFF;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.32);
+      margin: 0 4px;
+    }
+
+    .toc-handle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .toc-link.is-main .toc-handle {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Chapter Section */
+    .chapter-sec {
+      margin-top: 48px;
+      scroll-margin-top: 84px;
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .chapter-eyebrow {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .chapter-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 4-Panel Manga Koma-Wari (Format & Playlist) */
+    .koma-works-page {
+      border: 1.5px solid var(--ink-border);
+      padding: var(--gutter);
+      background: rgba(7, 13, 31, 0.86);
+      backdrop-filter: blur(4px);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.28fr;
+      grid-template-rows: repeat(2, 232px);
+      gap: var(--gutter);
+    }
+
+    .work-koma {
+      position: relative;
+      border: 1.5px solid var(--ink-border);
+      background: linear-gradient(155deg, #132147, #080E22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .work-koma:hover {
+      border-color: var(--gold);
+    }
+
+    .work-short {
+      grid-row: span 2;
+    }
+
+    .work-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 0.45s ease;
+    }
+
+    .work-koma:hover .work-img {
+      transform: scale(1.04);
+    }
+
+    .work-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to top,
+        rgba(7, 13, 31, 0.95) 0%,
+        rgba(7, 13, 31, 0.65) 42%,
+        rgba(7, 13, 31, 0.14) 76%,
+        rgba(7, 13, 31, 0.32) 100%
+      );
+    }
+
+    .work-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .narration-tag {
+      background: rgba(7, 13, 31, 0.84);
+      border: 1px solid rgba(241, 245, 249, 0.65);
+      color: #F8FAFC;
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+    }
+
+    .work-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(7, 13, 31, 0.82);
+      border: 1px solid rgba(241, 245, 249, 0.6);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .work-koma:hover .work-play {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--moon-deep);
+    }
+
+    .work-body {
+      position: relative;
+      z-index: 3;
+    }
+
+    .work-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+    }
+
+    .work-desc {
+      margin: 5px 0 0;
+      font-size: 0.83rem;
+      color: #CBD5E1;
+      line-height: 1.48;
+    }
+
+    /* Omake: Alat & Mainan */
+    .omake-tabs {
+      display: inline-flex;
+      border: 1px solid var(--ink-soft);
+      background: rgba(7, 13, 31, 0.88);
+    }
+
+    .omake-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 8px 18px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .omake-tab.is-active {
+      background: var(--paper-ink);
+      color: var(--moon-deep);
+    }
+
+    .omake-panel {
+      display: none;
+      animation: pageTurn 0.24s ease;
+    }
+
+    .omake-panel.is-active {
+      display: block;
+    }
+
+    .omake-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .omake-koma {
+      background: var(--moon-panel);
+      backdrop-filter: blur(5px);
+      border: 1px solid var(--ink-soft);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .omake-koma:hover {
+      border-color: var(--ink-border);
+      background: var(--moon-hover);
+    }
+
+    .omake-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink-hairline);
+    }
+
+    .omake-ico {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(246, 211, 101, 0.55);
+      background: rgba(7, 13, 31, 0.85);
+      color: var(--gold);
+    }
+
+    .omake-title {
+      margin: 12px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .omake-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .omake-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--ink-hairline);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sky);
+      transition: color 0.16s ease;
+    }
+
+    .omake-koma:hover .omake-link {
+      color: var(--gold);
+    }
+
+    /* VIEW 02: KERJA SAMA & RATE CARD */
+    .rc-header-koma {
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .rc-reach-box {
+      border-left: 2px solid var(--gold);
+      padding-left: 18px;
+    }
+
+    .rc-reach-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .rc-reach-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gutter);
+      margin-top: var(--gutter);
+    }
+
+    .stat-koma {
+      padding: 18px;
+    }
+
+    .stat-plat {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--sky);
+      margin-top: 2px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      background: rgba(11, 19, 43, 0.72);
+      border: 1px solid var(--ink-soft);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn.is-active {
+      background: var(--paper-ink);
+      border-color: var(--paper-ink);
+      color: var(--moon-deep);
+    }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .rate-koma {
+      padding: 20px;
+    }
+
+    .rate-koma.is-hidden {
+      display: none;
+    }
+
+    .rate-koma h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      color: var(--gold);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ink-hairline);
+    }
+
+    .rate-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--ink-hairline);
+    }
+
+    .rate-list li:last-child {
+      border-bottom: none;
+    }
+
+    .rate-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .rate-note {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .rate-price {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--sky);
+      white-space: nowrap;
+    }
+
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .bundle-koma {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bundle-koma.is-featured {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(160deg, rgba(246, 211, 101, 0.1), rgba(11, 19, 43, 0.9));
+    }
+
+    .bundle-tag {
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .bundle-price {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      padding-top: 12px;
+      border-top: 1px solid var(--ink-hairline);
+    }
+
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .addon-koma {
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--ink-soft);
+      background: var(--moon-panel);
+      backdrop-filter: blur(5px);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.86rem;
+      color: #CBD5E1;
+      border-top: 1px solid var(--ink-hairline);
+      padding-top: 12px;
+    }
+
+    .faq-body ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .faq-item.is-open .faq-body {
+      display: block;
+    }
+
+    .contact-koma {
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 56px;
+      padding: 26px 0;
+      border-top: 1.5px solid var(--ink-border);
+      text-align: center;
+      background: rgba(7, 13, 31, 0.88);
+    }
+
+    .footer-colophon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 18px;
+      border: 1px solid var(--ink-hairline);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+    }
+
+    .footer-sep {
+      color: var(--gold);
+      font-size: 0.7rem;
+    }
+
+    /* QRIS Support Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 9, 22, 0.90);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-koma {
+      width: 100%;
+      max-width: 390px;
+      background: var(--moon-panel-solid);
+      border: 1.5px solid var(--ink-border);
+      padding: 24px;
+      position: relative;
+      animation: pageTurn 0.2s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 30px;
+      height: 30px;
+      background: transparent;
+      border: 1px solid var(--ink-soft);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--ink-border);
+      color: #FFFFFF;
+    }
+
+    .modal-title {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .modal-sub {
+      margin: 0 0 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .qris-paper {
+      background: #FFFFFF;
+      color: #0B132B;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .qris-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #94A3B8;
+    }
+
+    .qris-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .qris-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qris-note {
+      margin: 8px 0 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--paper-ink);
+      color: var(--moon-deep);
+      padding: 9px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 300;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .spread-opening {
+        grid-template-columns: 1fr;
+      }
+      .koma-works-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 320px 200px 200px;
+      }
+      .work-short {
+        grid-row: span 1;
+      }
+      .work-long {
+        grid-column: span 2;
+      }
+      .omake-grid,
+      .bundle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rate-grid,
+      .addon-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        border-top: 1px solid var(--ink-hairline);
+        padding-top: 8px;
+      }
+      .cover-koma {
+        padding: 20px;
+      }
+      .avatar-koma {
+        width: 74px;
+        height: 74px;
+      }
+      .yora-name {
+        font-size: 1.9rem;
+      }
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+      .btn-gold-full {
+        grid-column: span 1;
+      }
+      .koma-works-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 260px 185px 185px;
+        gap: 8px;
+        padding: 8px;
+      }
+      .omake-grid,
+      .bundle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Hide Blogger default chrome */
+    .navbar, #navbar, .blog-feeds, .feed-links, .status-msg-wrap, .quickedit, .item-control {
+      display: none !important;
+    }
+
+    /* Blogger Static Page (/p/) & 404 Pure Manga Shell */
+    .nav-btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--ink-soft);
+      color: var(--text-main);
+      background: rgba(7, 13, 31, 0.78);
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn-back:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .yr-page-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 18px 46px;
+    }
+
+    .yr-page-canvas,
+    .yr-page-body {
+      width: 100%;
+    }
+
+    .yr-404-card {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 32px 26px;
+      background: var(--moon-panel);
+      border: 1.5px solid var(--ink-border);
+      text-align: center;
+    }
+
+    .yr-404-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      background: var(--gold);
+      color: #0B132B;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+  ]]></b:skin>
+</head>
+
+<body>
+  <!-- Background Kolase Manga Hitam-Putih (sudah tertanam langsung, opsional bisa diganti URL gambar Blogger) -->
+  <img alt='' aria-hidden='true' class='manga-bg-layer' src='https://example.com/background-manga.jpg'/>
+  <div aria-hidden='true' class='manga-bg-veil'/>
+  <div aria-hidden='true' class='tankobon-margin'>夜月 &#8226; CREATOR HUB</div>
+
+  <div class='page-shell'>
+    <header class='site-header'>
+      <div class='container header-inner'>
+        <a class='brand' expr:href='data:blog.homepageUrl' id='brandHomeBtn'>
+          <span class='brand-icon'>
+            <img alt='NAMABRAND' onerror='this.style.display=&quot;none&quot;' src='https://example.com/logo.png'/>
+          </span>
+          <span class='brand-title'>NAMABRAND<span class='brand-kanji'>夜月</span></span>
+        </a>
+
+        <b:if cond='data:view.isHomepage'>
+          <nav aria-label='Navigasi Utama' class='nav-tabs'>
+            <button class='nav-tab is-active' data-tab='markas' type='button'>Markas</button>
+            <button class='nav-tab' data-tab='kerjasama' type='button'>Kerja Sama</button>
+          </nav>
+        <b:else/>
+          <a class='nav-btn-back' expr:href='data:blog.homepageUrl'>
+            <span>&#8592; Kembali ke Markas</span>
+          </a>
+        </b:if>
+
+        <button class='btn-support-top' data-open-qris='true' type='button'>
+          <svg fill='currentColor' height='14' viewBox='0 0 24 24' width='14'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>
+          <span>Dukung</span>
+        </button>
+      </div>
+    </header>
+
+    <b:if cond='data:view.isHomepage'>
+<main class='main-wrap' id='top'>
+      <div class='container'>
+
+        <!-- VIEW 1: MARKAS -->
+        <div class='view-pane is-active' data-view='markas'>
+
+          <section class='manga-spread spread-opening'>
+            <!-- KOMA 01: PROFIL RINGKAS &amp; AKSI UTAMA -->
+            <div class='koma tone-corner cover-koma'>
+              <div class='identity-block'>
+                <div class='identity-left'>
+                  <div class='avatar-koma'>
+                    <img alt='NAMA KAMU' onerror='this.style.display=&apos;none&apos;' src='https://example.com/avatar.png'/>
+                  </div>
+                  <div>
+                    <span class='role-text'>Animanga Storyteller</span>
+                    <h1 class='yora-name'>NAMA KAMU</h1>
+                    <p class='yora-handle'>@usernamekamu</p>
+                  </div>
+                </div>
+                <svg aria-hidden='true' class='moon-ornament' fill='#F6D365' height='28' viewBox='0 0 24 24' width='28'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/></svg>
+              </div>
+
+              <!-- Balon Dialog Interaktif -->
+              <div class='fukidashi-wrap'>
+                <button class='fukidashi' id='speechBubbleBtn' title='Klik buat ganti dialog' type='button'>
+                  <p class='fukidashi-text' id='speechText'>&quot;Review pengalaman membaca yang disampaikan melalui cerita.&quot;</p>
+                  <div class='fukidashi-meta'>
+                    <span id='speechIndex'>1 / 3</span>
+                    <span>Lanjut &#9656;</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class='action-row'>
+                <button class='btn-gold-full' data-open-qris='true' type='button'>
+                  <svg fill='currentColor' height='15' viewBox='0 0 24 24' width='15'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>
+                  <span>Dukung Kreator (QRIS / SociaBuzz)</span>
+                </button>
+                <a class='btn-discord-ink' href='https://discord.gg/INVITE_DISCORD_KAMU' rel='noopener noreferrer' target='_blank'>
+                  <svg fill='currentColor' height='15' viewBox='0 0 24 24' width='15'><path d='M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028Z'/></svg>
+                  <span>Discord (1.600+)</span>
+                </a>
+                <a class='btn-ink-outline' href='#omake'>
+                  <span>Alat &amp; Mainan &#8595;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- KOMA 02: DAFTAR SOSMED (目次) -->
+            <div class='koma toc-koma'>
+              <div class='toc-header'>
+                <h2 class='toc-title'>Sosmed &amp; Tongkrongan</h2>
+                <span class='toc-jp'>目次</span>
+              </div>
+
+              <ul class='toc-list'>
+                <li>
+                  <a class='toc-link is-main' href='https://youtube.com/@usernamekamu' rel='noopener noreferrer' target='_blank'>
+                    <span class='toc-ico' style='color: #F87171;'>
+                      <svg fill='currentColor' height='16' viewBox='0 0 24 24' width='16'><path d='M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z'/></svg>
+                    </span>
+                    <span class='toc-name'>YouTube</span>
+                    <span class='toc-dots'/>
+                    <span class='toc-handle'>@usernamekamu</span>
+                  </a>
+                </li>
+                <li>
+                  <a class='toc-link' href='https://tiktok.com/@usernamekamu' rel='noopener noreferrer' target='_blank'>
+                    <span class='toc-ico' style='color: #38BDF8;'>
+                      <svg fill='currentColor' height='15' viewBox='0 0 24 24' width='15'><path d='M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3Z'/></svg>
+                    </span>
+                    <span class='toc-name'>TikTok</span>
+                    <span class='toc-dots'/>
+                    <span class='toc-handle'>@usernamekamu</span>
+                  </a>
+                </li>
+                <li>
+                  <a class='toc-link' href='https://instagram.com/usernamekamu' rel='noopener noreferrer' target='_blank'>
+                    <span class='toc-ico' style='color: #F472B6;'>
+                      <svg fill='none' height='15' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='15'><rect height='20' rx='5' width='20' x='2' y='2'/><path d='M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z'/><line x1='17.5' x2='17.51' y1='6.5' y2='6.5'/></svg>
+                    </span>
+                    <span class='toc-name'>Instagram</span>
+                    <span class='toc-dots'/>
+                    <span class='toc-handle'>@usernamekamu</span>
+                  </a>
+                </li>
+                <li>
+                  <a class='toc-link' href='https://www.facebook.com/usernamekamu/' rel='noopener noreferrer' target='_blank'>
+                    <span class='toc-ico' style='color: #60A5FA;'>
+                      <svg fill='currentColor' height='15' viewBox='0 0 24 24' width='15'><path d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/></svg>
+                    </span>
+                    <span class='toc-name'>Facebook</span>
+                    <span class='toc-dots'/>
+                    <span class='toc-handle'>NamaBrand</span>
+                  </a>
+                </li>
+                <li>
+                  <a class='toc-link' href='https://whatsapp.com/channel/ID_CHANNEL_KAMU' rel='noopener noreferrer' target='_blank'>
+                    <span class='toc-ico' style='color: #34D399;'>
+                      <svg fill='none' height='15' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='15'><path d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/></svg>
+                    </span>
+                    <span class='toc-name'>WA Channel</span>
+                    <span class='toc-dots'/>
+                    <span class='toc-handle'>Info &amp; Update</span>
+                  </a>
+                </li>
+                <li>
+                  <a class='toc-link' href='https://space.bilibili.com/ID_BILIBILI_KAMU' rel='noopener noreferrer' target='_blank'>
+                    <span class='toc-ico' style='color: #7DD3FC;'>
+                      <svg fill='none' height='15' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='15'><rect height='14' rx='3' width='20' x='2' y='6'/><path d='M8 2l3 4M16 2l-3 4M9 12v2M15 12v2'/></svg>
+                    </span>
+                    <span class='toc-name'>Bilibili</span>
+                    <span class='toc-dots'/>
+                    <span class='toc-handle'>usernamekamu</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- CHAPTER 01: FORMAT &amp; PLAYLIST -->
+          <section class='chapter-sec'>
+            <div class='chapter-head'>
+              <div>
+                <span class='chapter-eyebrow'>第1話</span>
+                <h2 class='chapter-title'>Format &amp; Playlist</h2>
+                <p class='chapter-sub'>Empat jalur cerita utama di channel NAMABRAND, dari Shorts singkat sampai obrolan panjang.</p>
+              </div>
+            </div>
+
+            <div class='koma-works-page'>
+              <a class='work-koma work-short' href='https://www.youtube.com/playlist?list=PLAYLIST_ID_1' rel='noopener noreferrer' target='_blank'>
+                <img alt='NGERASAIN CERITA' class='work-img' onerror='this.style.display=&apos;none&apos;' src='https://example.com/thumb-playlist-1.jpg'/>
+                <div class='work-scrim'/>
+                <div class='work-top'>
+                  <span class='narration-tag'>SHORTS</span>
+                  <span class='work-play'>&#9654;</span>
+                </div>
+                <div class='work-body'>
+                  <h3 class='work-title'>NGERASAIN CERITA</h3>
+                  <p class='work-desc'>Menangkap rasa, momen, dan emosi dari sebuah cerita.</p>
+                </div>
+              </a>
+
+              <a class='work-koma work-short' href='https://www.youtube.com/playlist?list=PLAYLIST_ID_2' rel='noopener noreferrer' target='_blank'>
+                <img alt='NGENALIN CERITA' class='work-img' onerror='this.style.display=&apos;none&apos;' src='https://example.com/thumb-playlist-2.jpg'/>
+                <div class='work-scrim'/>
+                <div class='work-top'>
+                  <span class='narration-tag'>SHORTS</span>
+                  <span class='work-play'>&#9654;</span>
+                </div>
+                <div class='work-body'>
+                  <h3 class='work-title'>NGENALIN CERITA</h3>
+                  <p class='work-desc'>Kenalan singkat sama premis manga dan anime menarik.</p>
+                </div>
+              </a>
+
+              <a class='work-koma work-long' href='https://www.youtube.com/playlist?list=PLAYLIST_ID_3' rel='noopener noreferrer' target='_blank'>
+                <img alt='KEPIKIRAN CERITA' class='work-img' onerror='this.style.display=&apos;none&apos;' src='https://example.com/thumb-playlist-3.jpg'/>
+                <div class='work-scrim'/>
+                <div class='work-top'>
+                  <span class='narration-tag'>VIDEO PANJANG</span>
+                  <span class='work-play'>&#9654;</span>
+                </div>
+                <div class='work-body'>
+                  <h3 class='work-title'>KEPIKIRAN CERITA</h3>
+                  <p class='work-desc'>Storytelling awal manga dengan celetukan santai soal hal-hal yang bikin kepikiran.</p>
+                </div>
+              </a>
+
+              <a class='work-koma work-long' href='https://www.youtube.com/playlist?list=PLAYLIST_ID_4' rel='noopener noreferrer' target='_blank'>
+                <img alt='REVIEW BERCERITA' class='work-img' onerror='this.style.display=&apos;none&apos;' src='https://example.com/thumb-playlist-4.jpg'/>
+                <div class='work-scrim'/>
+                <div class='work-top'>
+                  <span class='narration-tag'>VIDEO PANJANG</span>
+                  <span class='work-play'>&#9654;</span>
+                </div>
+                <div class='work-body'>
+                  <h3 class='work-title'>REVIEW BERCERITA</h3>
+                  <p class='work-desc'>Bedah dan opini jujur soal sebuah manga dengan obrolan santai dan personal.</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- BONUS CHAPTER: ALAT &amp; MAINAN -->
+          <section class='chapter-sec' id='omake'>
+            <div class='chapter-head'>
+              <div>
+                <span class='chapter-eyebrow'>番外編</span>
+                <h2 class='chapter-title'>Alat &amp; Mainan</h2>
+                <p class='chapter-sub'>Gratis dan langsung jalan di browser, tanpa login atau install aplikasi.</p>
+              </div>
+              <div class='omake-tabs' role='tablist'>
+                <button class='omake-tab is-active' data-omake-tab='alat' role='tab' type='button'>Alat (5)</button>
+                <button class='omake-tab' data-omake-tab='mainan' role='tab' type='button'>Mainan (3)</button>
+              </div>
+            </div>
+
+            <div class='omake-panel is-active' data-omake-panel='alat'>
+              <div class='omake-grid'>
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><rect height='18' width='18' x='3' y='3'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg></span><span>STUDIO</span></div>
+                    <h3 class='omake-title'>Community Post Studio</h3>
+                    <p class='omake-desc'>Bikin konten berita, klip video pendek, dan momen anime buat IG, TikTok, FB, sampai WA.</p>
+                  </div>
+                  <a class='omake-link' href='/p/community-post-studio.html'><span>Buka Alat</span><span>&#8599;</span></a>
+                </article>
+
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><rect height='18' width='18' x='3' y='3'/><line x1='3' x2='21' y1='9' y2='9'/><line x1='3' x2='21' y1='15' y2='15'/></svg></span><span>EDITORIAL</span></div>
+                    <h3 class='omake-title'>Anime Strip Studio</h3>
+                    <p class='omake-desc'>Susun rekomendasi 2 sampai 3 anime yang rapi ala desain editorial, siap upload ke IG atau FB.</p>
+                  </div>
+                  <a class='omake-link' href='/p/anime-strip.html'><span>Buka Alat</span><span>&#8599;</span></a>
+                </article>
+
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><path d='M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z'/><path d='M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z'/></svg></span><span>QUOTE</span></div>
+                    <h3 class='omake-title'>Pembuat Kartu Quote</h3>
+                    <p class='omake-desc'>Ubah kutipan favorit dari anime atau manga jadi gambar estetik siap bagikan ke Story.</p>
+                  </div>
+                  <a class='omake-link' href='/p/pembuat-kartu-quote.html'><span>Buka Alat</span><span>&#8599;</span></a>
+                </article>
+
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><rect height='7' width='7' x='3' y='3'/><rect height='7' width='7' x='14' y='3'/><rect height='7' width='7' x='14' y='14'/><rect height='7' width='7' x='3' y='14'/></svg></span><span>GRID 3X3</span></div>
+                    <h3 class='omake-title'>Generator 3x3 Anime Favorit</h3>
+                    <p class='omake-desc'>Susun 9 anime, manga, atau karakter favorit lo dalam satu grid rapi dengan resolusi tajam.</p>
+                  </div>
+                  <a class='omake-link' href='/p/generator-3x3-anime-favorit.html'><span>Buka Alat</span><span>&#8599;</span></a>
+                </article>
+
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><path d='M6 2v14a2 2 0 0 0 2 2h14'/><path d='M18 22V8a2 2 0 0 0-2-2H2'/></svg></span><span>CROPPER</span></div>
+                    <h3 class='omake-title'>Rasio Gambar Sosmed</h3>
+                    <p class='omake-desc'>Potong panel manga atau screenshot anime langsung ke rasio pas 4:5, 9:16, atau 16:9.</p>
+                  </div>
+                  <a class='omake-link' href='/p/rasio-gambar-sosmed.html'><span>Buka Alat</span><span>&#8599;</span></a>
+                </article>
+              </div>
+            </div>
+
+            <div class='omake-panel' data-omake-panel='mainan'>
+              <div class='omake-grid'>
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/><line x1='12' x2='12.01' y1='17' y2='17'/></svg></span><span>KUIS</span></div>
+                    <h3 class='omake-title'>Tebak Anime dari Penggalan Cerita</h3>
+                    <p class='omake-desc'>Tebak judul anime dari potongan cerita singkat tanpa nama karakter. Cocok buat adu skor di Discord.</p>
+                  </div>
+                  <a class='omake-link' href='/p/tebak-anime-dari-penggalan-cerita.html'><span>Main Sekarang</span><span>&#9654;</span></a>
+                </article>
+
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg></span><span>AUDIO</span></div>
+                    <h3 class='omake-title'>Tebak Lagu Anime</h3>
+                    <p class='omake-desc'>Uji seberapa hafal telinga lo sama lagu anime mulai dari 2 detik pertama. Makin cepat, makin gede poinnya!</p>
+                  </div>
+                  <a class='omake-link' href='/p/tebak-lagu-anime.html'><span>Main Sekarang</span><span>&#9654;</span></a>
+                </article>
+
+                <article class='omake-koma'>
+                  <div>
+                    <div class='omake-meta'><span class='omake-ico'><svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><rect height='14' width='20' x='2' y='5'/><circle cx='8' cy='12' r='2.2'/><line x1='13' x2='19' y1='10' y2='10'/><line x1='13' x2='17' y1='14' y2='14'/></svg></span><span>FUN</span></div>
+                    <h3 class='omake-title'>Generator KTP Wibu</h3>
+                    <p class='omake-desc'>Cek tipe wibu lo lewat 12 pertanyaan singkat soal kebiasaan nonton anime.</p>
+                  </div>
+                  <a class='omake-link' href='/p/generator-ktp-wibu.html'><span>Main Sekarang</span><span>&#9654;</span></a>
+                </article>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- VIEW 2: KERJA SAMA &amp; RATE CARD -->
+        <div class='view-pane' data-view='kerjasama'>
+
+          <section class='koma tone-corner rc-header-koma'>
+            <div style='position: relative; z-index: 2;'>
+              <span class='chapter-eyebrow'>第2話</span>
+              <h2 class='chapter-title' style='font-size: 1.9rem;'>Kerja Sama &amp; Promosi</h2>
+              <p class='chapter-sub'>Fokus konten animanga dan storytelling untuk audiens aktif Indonesia.</p>
+            </div>
+            <div class='rc-reach-box' style='position: relative; z-index: 2;'>
+              <span class='rc-reach-num'>14+ Juta</span>
+              <span class='rc-reach-lbl'>Total Tayangan / Bulan (Lintas Platform)</span>
+            </div>
+          </section>
+
+          <section class='stats-grid'>
+            <div class='koma-quiet stat-koma'>
+              <div class='stat-plat'><span>YouTube</span><span>@usernamekamu</span></div>
+              <div class='stat-val'>67,2 rb+</div>
+              <div class='stat-sub'>3,3 jt+ tayangan / bln</div>
+            </div>
+            <div class='koma-quiet stat-koma'>
+              <div class='stat-plat'><span>TikTok</span><span>@usernamekamu</span></div>
+              <div class='stat-val'>20,8 rb+</div>
+              <div class='stat-sub'>5,6 jt+ tayangan / bln</div>
+            </div>
+            <div class='koma-quiet stat-koma'>
+              <div class='stat-plat'><span>Instagram</span><span>@usernamekamu</span></div>
+              <div class='stat-val'>21,7 rb+</div>
+              <div class='stat-sub'>5,4 jt+ tayangan / bln</div>
+            </div>
+            <div class='koma-quiet stat-koma'>
+              <div class='stat-plat'><span>WA Channel</span><span>97% ID</span></div>
+              <div class='stat-val'>340+</div>
+              <div class='stat-sub'>Jangkauan aktif / bln</div>
+            </div>
+          </section>
+
+          <section class='chapter-sec'>
+            <div class='chapter-head'>
+              <div>
+                <span class='chapter-eyebrow'>01</span>
+                <h2 class='chapter-title'>Tarif Per Platform</h2>
+                <p class='chapter-sub'>Pilih platform untuk melihat rincian layanan yang tersedia.</p>
+              </div>
+            </div>
+
+            <div class='filter-bar'>
+              <button class='filter-btn is-active' data-plat-filter='all' type='button'>Semua Platform</button>
+              <button class='filter-btn' data-plat-filter='youtube' type='button'>YouTube</button>
+              <button class='filter-btn' data-plat-filter='tiktok' type='button'>TikTok</button>
+              <button class='filter-btn' data-plat-filter='instagram' type='button'>Instagram</button>
+              <button class='filter-btn' data-plat-filter='whatsapp' type='button'>WA Channel</button>
+            </div>
+
+            <div class='rate-grid'>
+              <div class='koma-quiet rate-koma' data-plat='youtube'>
+                <h3>1. YouTube</h3>
+                <ul class='rate-list'>
+                  <li class='rate-row'><div><span class='rate-name'>Postingan Komunitas</span><span class='rate-note'>Materi dari klien + link</span></div><span class='rate-price'>Rp200.000</span></li>
+                  <li class='rate-row'><div><span class='rate-name'>YT Shorts Soft-selling</span><span class='rate-note'>Sisipan 10-15 detik di konten reguler</span></div><span class='rate-price'>Rp500.000</span></li>
+                  <li class='rate-row'><div><span class='rate-name'>Video Panjang Integrasi</span><span class='rate-note'>Sisipan 30-60 detik di video reguler</span></div><span class='rate-price'>Rp2.000.000</span></li>
+                </ul>
+              </div>
+
+              <div class='koma-quiet rate-koma' data-plat='tiktok'>
+                <h3>2. TikTok</h3>
+                <ul class='rate-list'>
+                  <li class='rate-row'><div><span class='rate-name'>Upload Materi Klien / Repost</span><span class='rate-note'>Video siap tayang dari klien</span></div><span class='rate-price'>Rp300.000</span></li>
+                  <li class='rate-row'><div><span class='rate-name'>Soft-selling</span><span class='rate-note'>Sisipan 10-15 detik di konten reguler</span></div><span class='rate-price'>Rp400.000</span></li>
+                  <li class='rate-row'><div><span class='rate-name'>Dedicated Video</span><span class='rate-note'>Pembahasan penuh produk awal sampai akhir</span></div><span class='rate-price'>Rp750.000</span></li>
+                </ul>
+              </div>
+
+              <div class='koma-quiet rate-koma' data-plat='instagram'>
+                <h3>3. Instagram</h3>
+                <ul class='rate-list'>
+                  <li class='rate-row'><div><span class='rate-name'>IG Story</span><span class='rate-note'>1 slide + link/tag, materi dari klien</span></div><span class='rate-price'>Rp100.000</span></li>
+                  <li class='rate-row'><div><span class='rate-name'>IG Reels Upload Materi Klien / Repost</span><span class='rate-note'>Video siap tayang dari klien</span></div><span class='rate-price'>Rp300.000</span></li>
+                  <li class='rate-row'><div><span class='rate-name'>IG Reels Soft-selling</span><span class='rate-note'>Sisipan 10-15 detik di konten reguler</span></div><span class='rate-price'>Rp400.000</span></li>
+                  <li class='rate-row'><div><span class='rate-name'>IG Reels Dedicated</span><span class='rate-note'>Pembahasan penuh produk</span></div><span class='rate-price'>Rp750.000</span></li>
+                </ul>
+              </div>
+
+              <div class='koma-quiet rate-koma' data-plat='whatsapp'>
+                <h3>4. WhatsApp Channel</h3>
+                <ul class='rate-list'>
+                  <li class='rate-row'><div><span class='rate-name'>1x Postingan</span><span class='rate-note'>Teks/gambar + link, materi dari klien</span></div><span class='rate-price'>Rp50.000</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class='chapter-sec'>
+            <div class='chapter-head'>
+              <div>
+                <span class='chapter-eyebrow'>02</span>
+                <h2 class='chapter-title'>Paket Bundling Hemat</h2>
+                <p class='chapter-sub'>Lebih hemat untuk jangkauan lintas platform sekaligus, termasuk bonus WA Channel.</p>
+              </div>
+            </div>
+
+            <div class='bundle-grid'>
+              <div class='koma-quiet bundle-koma'>
+                <div>
+                  <span class='bundle-tag'>2 Platform</span>
+                  <h3 class='omake-title' style='margin-top: 0;'>Paket 2 Platform Soft-selling</h3>
+                  <p class='omake-desc'>TikTok + IG Reels + Gratis 1x WA Channel</p>
+                </div>
+                <div class='bundle-price'>Rp700.000</div>
+              </div>
+
+              <div class='koma-quiet bundle-koma is-featured'>
+                <div>
+                  <span class='bundle-tag'>Rekomendasi &#8226; 3 Platform</span>
+                  <h3 class='omake-title' style='margin-top: 0;'>Paket 3 Platform Soft-selling</h3>
+                  <p class='omake-desc'>YT Shorts + TikTok + IG Reels + Gratis 1x WA Channel</p>
+                </div>
+                <div class='bundle-price'>Rp1.100.000</div>
+              </div>
+
+              <div class='koma-quiet bundle-koma'>
+                <div>
+                  <span class='bundle-tag'>Pembahasan Penuh</span>
+                  <h3 class='omake-title' style='margin-top: 0;'>Paket 2 Platform Dedicated</h3>
+                  <p class='omake-desc'>TikTok + IG Reels + Gratis 1x WA Channel</p>
+                </div>
+                <div class='bundle-price'>Rp1.300.000</div>
+              </div>
+            </div>
+          </section>
+
+          <section class='chapter-sec'>
+            <div class='chapter-head'>
+              <div>
+                <span class='chapter-eyebrow'>03</span>
+                <h2 class='chapter-title'>Biaya Tambahan (Opsional)</h2>
+              </div>
+            </div>
+
+            <div class='addon-grid'>
+              <div class='koma-quiet addon-koma'>
+                <div>
+                  <span class='rate-name'>Link di Bio</span>
+                  <span class='rate-note'>7 hari / 30 hari</span>
+                </div>
+                <span class='rate-price'>+Rp100rb / +Rp200rb</span>
+              </div>
+              <div class='koma-quiet addon-koma'>
+                <div>
+                  <span class='rate-name'>Sematkan Komentar / Pin Video</span>
+                  <span class='rate-note'>7 hari / 30 hari</span>
+                </div>
+                <span class='rate-price'>+Rp100rb / +Rp200rb</span>
+              </div>
+              <div class='koma-quiet addon-koma'>
+                <div>
+                  <span class='rate-name'>Izin Kode Iklan (30 Hari)</span>
+                  <span class='rate-note'>Spark Ads / Partnership Ads</span>
+                </div>
+                <span class='rate-price'>+Rp200.000</span>
+              </div>
+              <div class='koma-quiet addon-koma'>
+                <div>
+                  <span class='rate-name'>Desain IG Story dari Nol</span>
+                  <span class='rate-note'>Tanpa materi visual klien</span>
+                </div>
+                <span class='rate-price'>+Rp50.000</span>
+              </div>
+              <div class='koma-quiet addon-koma'>
+                <div>
+                  <span class='rate-name'>Eksklusivitas</span>
+                  <span class='rate-note'>Tidak menerima kompetitor selama periode tertentu</span>
+                </div>
+                <span class='rate-price'>Negosiasi</span>
+              </div>
+            </div>
+          </section>
+
+          <section class='chapter-sec'>
+            <div class='chapter-head'>
+              <div>
+                <span class='chapter-eyebrow'>04</span>
+                <h2 class='chapter-title'>Syarat &amp; Ketentuan</h2>
+                <p class='chapter-sub'>Klik poin di bawah untuk membaca detail lengkapnya.</p>
+              </div>
+            </div>
+
+            <div class='faq-list'>
+              <div class='faq-item is-open'>
+                <button class='faq-trigger' type='button'><span>1. Larangan Produk</span><span>&#9662;</span></button>
+                <div class='faq-body'>Tidak menerima promosi produk atau layanan ilegal di Indonesia (judi online, pinjol ilegal, konten dewasa, produk tanpa izin resmi, dan sejenisnya).</div>
+              </div>
+
+              <div class='faq-item'>
+                <button class='faq-trigger' type='button'><span>2. Ketentuan Pembayaran</span><span>&#9662;</span></button>
+                <div class='faq-body'>
+                  <ul>
+                    <li><strong>Klien perorangan/UMKM:</strong> Pembayaran lunas sebelum konten tayang (atau DP 50% sebelum produksi, pelunasan sebelum tayang).</li>
+                    <li><strong>Agensi/Brand resmi:</strong> Wajib DP minimal 50% sebelum produksi dimulai. Sisa pelunasan dapat mengikuti kesepakatan termin dengan bukti konfirmasi resmi.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class='faq-item'>
+                <button class='faq-trigger' type='button'><span>3. Revisi</span><span>&#9662;</span></button>
+                <div class='faq-body'>Maksimal 2x revisi minor sesuai brief awal. Perubahan konsep di luar kesepakatan awal dikenakan biaya tambahan.</div>
+              </div>
+
+              <div class='faq-item'>
+                <button class='faq-trigger' type='button'><span>4. Materi Klien</span><span>&#9662;</span></button>
+                <div class='faq-body'>Untuk layanan upload materi dari klien, visual dan audio wajib layak tayang, bebas pelanggaran hak cipta, serta sesuai pedoman komunitas platform.</div>
+              </div>
+
+              <div class='faq-item'>
+                <button class='faq-trigger' type='button'><span>5. Masa Tayang &amp; Fleksibilitas Harga</span><span>&#9662;</span></button>
+                <div class='faq-body'>Konten bersifat permanen (tidak dihapus) selama tidak melanggar kebijakan platform di kemudian hari. Harga di atas bersifat fleksibel dan dapat didiskusikan sesuai kebutuhan kampanye.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class='chapter-sec'>
+            <div class='koma contact-koma'>
+              <div>
+                <span class='chapter-eyebrow'>05 &#8226; KONTAK</span>
+                <div style='font-family: var(--font-serif); font-size: 1.25rem; font-weight: 800; color: var(--sky);'>emailbisnis@example.com</div>
+                <p class='chapter-sub'>Kirim brief, jadwal kampanye, atau pertanyaan paket langsung lewat email.</p>
+              </div>
+              <div style='display: flex; gap: 10px; flex-wrap: wrap;'>
+                <a class='btn-gold-full' href='mailto:emailbisnis@example.com?subject=Penawaran%20Kerja%20Sama%20-%20NAMABRAND' style='grid-column: auto; padding: 10px 18px;'>Kirim Email</a>
+                <button class='btn-ink-outline' id='copyEmailBtn' type='button'>Salin Email</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+    </main>
+    </b:if>
+
+  <b:section class='main' id='main'>
+    <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+        <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+        <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+        <b:widget-setting name='showAuthor'>false</b:widget-setting>
+        <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+        <b:widget-setting name='timestampLabel'/>
+        <b:widget-setting name='reactionsLabel'/>
+        <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+        <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+        <b:widget-setting name='showLabels'>true</b:widget-setting>
+        <b:widget-setting name='showLocation'>true</b:widget-setting>
+        <b:widget-setting name='postLabelsLabel'/>
+        <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+        <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+        <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+        <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+        <b:widget-setting name='showReactions'>false</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <b:if cond='data:view.isSingleItem or data:view.isPage'>
+          <div class='yr-page-wrap'>
+            <div class='yr-page-canvas'>
+              <b:loop values='data:posts' var='post'>
+                <article class='yr-page-body'>
+                  <data:post.body/>
+                </article>
+              </b:loop>
+            </div>
+          </div>
+        <b:else/>
+          <b:if cond='data:view.isError'>
+            <div class='yr-container' style='padding: 80px 20px; text-align: center;'>
+              <div class='yr-404-card'>
+                <h1 style='margin: 0 0 8px; font-family: var(--yr-display);'>404</h1>
+                <p style='color: var(--yr-text-muted); margin: 0 0 20px;'>Halaman yang lo cari gak ketemu atau udah dipindah.</p>
+                <a class='yr-404-btn' expr:href='data:blog.homepageUrl'>Kembali ke Markas</a>
+              </div>
+            </div>
+          </b:if>
+        </b:if>
+      </b:includable>
+      <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+      <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+      <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+      <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+      <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+      <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+      <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+      <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+      <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+      <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+      <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+      <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+      <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+      <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+      <b:includable id='commentsLinkIframe'>
+</b:includable>
+      <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+      <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+      <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+      <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+      <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'>
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+      <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+      <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+      <b:includable id='googlePlusShare'>
+</b:includable>
+      <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+      <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+      <b:includable id='iframeComments' var='post'>
+</b:includable>
+      <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+      <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+      <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+      <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+      <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+      <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+      <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+      <b:includable id='postBody' var='post'>
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+      <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+      <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+      <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+      <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+      <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+      <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+      <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+      <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+      <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+      <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+      <b:includable id='postMetadataJSONImage'>
+  &quot;image&quot;: {
+    &quot;@type&quot;: &quot;ImageObject&quot;,
+    <b:if cond='data:post.featuredImage.isResizable'>
+    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
+    &quot;height&quot;: 630,
+    &quot;width&quot;: 1200
+    <b:else/>
+    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
+    &quot;height&quot;: 348,
+    &quot;width&quot;: 1200
+    </b:if>
+  },
+</b:includable>
+      <b:includable id='postMetadataJSONPublisher'>
+ &quot;publisher&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Blogger&quot;,
+    &quot;logo&quot;: {
+      &quot;@type&quot;: &quot;ImageObject&quot;,
+      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
+      &quot;width&quot;: 206,
+      &quot;height&quot;: 60
+    }
+  },
+</b:includable>
+      <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+      <b:includable id='postReactions'>
+</b:includable>
+      <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+      <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+      <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+      <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+      <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+      <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+      <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+      <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+      <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+      <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+      <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+      <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+      <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+    </b:widget>
+  </b:section>
+
+
+    <footer class='site-footer'>
+      <div class='container'>
+        <div class='footer-colophon'>
+          <span class='footer-brand'>NAMABRAND</span>
+          <span class='footer-sep'>&#8226;</span>
+          <span>DIBUAT UNTUK CERITA, KARYA, DAN KOMUNITAS</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+<!-- MODAL DUKUNG (QRIS) -->
+  <div aria-hidden='true' class='modal-backdrop' id='qrisModal'>
+    <div aria-labelledby='qrisTitle' aria-modal='true' class='modal-koma' role='dialog'>
+      <button aria-label='Tutup' class='modal-close' id='closeQrisBtn' type='button'>&#10005;</button>
+      <h3 class='modal-title' id='qrisTitle'>Dukung NAMABRAND</h3>
+      <p class='modal-sub'>Scan langsung pakai e-wallet atau m-banking apa aja lewat QRIS di bawah.</p>
+
+      <div class='qris-paper'>
+        <div class='qris-top'>
+          <span>QRIS</span>
+          <span>NAMABRAND</span>
+        </div>
+        <div class='qris-frame'>
+          <img alt='QRIS NAMABRAND' id='qrisImg' src='https://example.com/qris-kamu.png'/>
+        </div>
+        <p class='qris-note'>DANA, GoPay, OVO, ShopeePay, BCA, Mandiri, dll.</p>
+      </div>
+
+      <div class='modal-actions'>
+        <button class='btn-gold-full' id='saveQrisBtn' type='button'>Simpan Gambar QRIS</button>
+        <a class='btn-ink-outline' href='https://sociabuzz.com/usernamekamu/give' rel='noopener noreferrer' target='_blank'>Kirim Dukungan + Pesan via SociaBuzz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class='toast' id='toastBox'>Berhasil disalin!</div>
+
+  <script>//<![CDATA[
+    (function () {
+      var toastEl = document.getElementById('toastBox');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2400);
+      }
+
+      var navTabs = document.querySelectorAll('[data-tab]');
+      var viewPanes = document.querySelectorAll('[data-view]');
+
+      function switchMainTab(target) {
+        navTabs.forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === target);
+        });
+        viewPanes.forEach(function (pane) {
+          pane.classList.toggle('is-active', pane.getAttribute('data-view') === target);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchMainTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      var brandHomeBtn = document.getElementById('brandHomeBtn');
+      if (brandHomeBtn && viewPanes.length > 0) {
+        brandHomeBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          switchMainTab('markas');
+        });
+      }
+
+      var dialogs = [
+        '"Review pengalaman membaca yang disampaikan melalui cerita."',
+        '"Shorts naik hampir tiap hari. Video panjang nyusul pas lagi niat."',
+        '"Paling sering nongkrong di Discord sama WA Channel. Mampir aja."'
+      ];
+      var dialogIdx = 0;
+      var speechBtn = document.getElementById('speechBubbleBtn');
+      var speechText = document.getElementById('speechText');
+      var speechIndex = document.getElementById('speechIndex');
+
+      if (speechBtn && speechText && speechIndex) {
+        speechBtn.addEventListener('click', function () {
+          dialogIdx = (dialogIdx + 1) % dialogs.length;
+          speechText.textContent = dialogs[dialogIdx];
+          speechIndex.textContent = (dialogIdx + 1) + ' / ' + dialogs.length;
+        });
+      }
+
+      var omakeBtns = document.querySelectorAll('[data-omake-tab]');
+      var omakePanels = document.querySelectorAll('[data-omake-panel]');
+
+      omakeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-omake-tab');
+          omakeBtns.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          omakePanels.forEach(function (p) {
+            p.classList.toggle('is-active', p.getAttribute('data-omake-panel') === target);
+          });
+        });
+      });
+
+      if (window.location.hash === '#kerja-sama' || window.location.hash === '#kerjasama') {
+        if (viewPanes.length > 0) switchMainTab('kerjasama');
+      }
+      if (window.location.hash === '#mainan' || window.location.hash === '#alat') {
+        var targetOmake = window.location.hash.slice(1);
+        omakeBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-omake-tab') === targetOmake);
+        });
+        omakePanels.forEach(function (p) {
+          p.classList.toggle('is-active', p.getAttribute('data-omake-panel') === targetOmake);
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('[data-plat-filter]');
+      var rateCards = document.querySelectorAll('.rate-koma');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var plat = btn.getAttribute('data-plat-filter');
+          filterBtns.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          rateCards.forEach(function (card) {
+            var match = plat === 'all' || card.getAttribute('data-plat') === plat;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.parentElement) btn.parentElement.classList.toggle('is-open');
+        });
+      });
+
+      var copyEmailBtn = document.getElementById('copyEmailBtn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          var email = 'emailbisnis@example.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast('Email disalin: ' + email);
+            }).catch(function () {
+              fallbackCopy(email);
+            });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email disalin: ' + text);
+        } catch (err) {
+          showToast('Gagal salin otomatis');
+        }
+        document.body.removeChild(ta);
+      }
+
+      var modal = document.getElementById('qrisModal');
+      var closeBtn = document.getElementById('closeQrisBtn');
+
+      function openModal() {
+        if (!modal) return;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('[data-open-qris]').forEach(function (btn) {
+        btn.addEventListener('click', openModal);
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) closeModal();
+      });
+
+      var saveQrisBtn = document.getElementById('saveQrisBtn');
+      if (saveQrisBtn) {
+        saveQrisBtn.addEventListener('click', function () {
+          var img = document.getElementById('qrisImg');
+          if (!img) return;
+          var hiRes = img.src.replace('/s280/', '/s1000/');
+          fetch(hiRes, { mode: 'cors' })
+            .then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.blob();
+            })
+            .then(function (blob) {
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.download = 'QRIS-NAMABRAND.png';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+              showToast('QRIS disimpan!');
+            })
+            .catch(function () {
+              window.open(hiRes, '_blank', 'noopener');
+              showToast('QRIS dibuka di tab baru, tinggal simpan!');
+            });
+        });
+      }
+    })();
+  //]]></script>
+  <script>//<![CDATA[
+  (function() {
+    var uri = window.location.toString();
+    if (uri.indexOf("?m=1") > 0 || uri.indexOf("&m=1") > 0) {
+      var cleanUri = uri.replace(/[?&]m=1/, "");
+      window.history.replaceState({}, document.title, cleanUri);
+    }
+  })();
+  //]]></script>
+</body>
+</html>
