@@ -6,10 +6,8 @@ Template Blogger bertema **Pure Manga Midnight** (panel koma manga gelap berakse
 
 ## Preview
 
-> Taruh screenshot halaman kamu di folder `preview/` dengan nama `markas.png` dan `kerjasama.png` agar langsung tampil di sini.
-
-
-
+[./markas.png]
+[./kerjasama.png]
 
 ## Fitur Utama
 
